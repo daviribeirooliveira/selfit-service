@@ -30,9 +30,11 @@ function createScheaduale() {
 }
 
 async function login() {
+  let { SELFIT_USER_EMAIL, SELFIT_USER_PASSWORD } = process.env;
+
   return await httpPost(`${process.env.SELFIT_BASE_URL}/User/login`, {
-    email: "05025100305",
-    password: "123456",
+    email: SELFIT_USER_EMAIL,
+    password: SELFIT_USER_PASSWORD,
   })
     .then(async (res) => {
       let response = await res.json();
